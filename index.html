@@ -1,0 +1,1350 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>色虎双组特码预测 · 动态杀组 × 黎曼ζ(s)融合引擎</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: #0b0d15;
+            background-image: radial-gradient(circle at 20% 30%, #16223b 0%, #07090f 95%);
+            min-height: 100vh;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            padding: 12px 8px;
+            color: #e2e8f0;
+            font-size: 14px;
+        }
+
+        .container {
+            max-width: 820px;
+            margin: 0 auto;
+        }
+
+        /* 霓虹玻璃卡片 */
+        .card, .monitor-section, .info-bar, .rules-box {
+            background: rgba(18, 26, 45, 0.62);
+            backdrop-filter: blur(12px) saturate(160%);
+            -webkit-backdrop-filter: blur(12px) saturate(160%);
+            border: 1px solid rgba(106, 175, 245, 0.18);
+            border-radius: 24px;
+            box-shadow: 0 12px 36px -8px rgba(0, 230, 220, 0.06), inset 0 1px 0 rgba(200, 225, 255, 0.03);
+            padding: 16px 14px;
+            margin-bottom: 14px;
+            transition: all 0.25s ease;
+        }
+
+        .card:hover, .monitor-section:hover {
+            border-color: rgba(78, 195, 246, 0.35);
+            box-shadow: 0 12px 52px -6px rgba(59, 185, 243, 0.12);
+        }
+
+        /* 赛博横幅 */
+        .ad-banner {
+            background: linear-gradient(145deg, rgba(242, 183, 31, 0.12), rgba(229, 115, 55, 0.08));
+            border: 1px solid rgba(247, 179, 91, 0.25);
+            border-radius: 44px;
+            padding: 10px 18px;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px 16px;
+            font-size: 14px;
+            font-weight: 530;
+            color: #fcd34d;
+            text-shadow: 0 0 6px rgba(231, 192, 102, 0.15);
+            letter-spacing: 0.3px;
+            backdrop-filter: blur(4px);
+        }
+        .ad-banner .highlight {
+            background: rgba(215, 101, 105, 0.18);
+            padding: 2px 16px;
+            border-radius: 40px;
+            border: 1px solid rgba(227, 111, 104, 0.25);
+            color: #f87171;
+        }
+        .ad-banner .link {
+            color: #38bdf8;
+            text-decoration: underline wavy rgba(107, 173, 233, 0.3);
+            font-weight: 700;
+        }
+
+        .logo {
+            font-weight: 760;
+            font-size: 18px;
+            background: linear-gradient(135deg, #a5f3fc, #7dd3fc, #38bdf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.2px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px 12px;
+            margin-bottom: 8px;
+        }
+        .small {
+            color: #94a3b8;
+            font-size: 12px;
+            background: rgba(143, 168, 190, 0.08);
+            padding: 2px 12px;
+            border-radius: 40px;
+            border: 1px solid rgba(130, 155, 180, 0.1);
+        }
+
+        .current .period {
+            font-weight: 660;
+            font-size: 18px;
+            background: linear-gradient(135deg, #bae6fd, #7dd3fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .current .nums {
+            font-size: 26px;
+            font-weight: 740;
+            letter-spacing: 1px;
+            color: #f0f9ff;
+            text-shadow: 0 0 12px rgba(134, 198, 244, 0.3);
+        }
+        .current .badge {
+            display: inline-block;
+            background: rgba(114, 187, 221, 0.15);
+            border: 1px solid rgba(118, 188, 226, 0.25);
+            padding: 4px 18px;
+            border-radius: 64px;
+            font-weight: 640;
+            font-size: 13px;
+            color: #7dd3fc;
+            backdrop-filter: blur(4px);
+            margin-left: 10px;
+        }
+
+        .info-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px 14px;
+            background: rgba(15, 23, 47, 0.55);
+            border-color: rgba(127, 207, 218, 0.12);
+        }
+        .info-avatar {
+            width: 44px;
+            height: 44px;
+            background: radial-gradient(circle at 70% 20%, #38bdf8, #1e3a8a);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            box-shadow: 0 0 20px rgba(126, 177, 213, 0.2);
+        }
+        .info-name {
+            font-weight: 710;
+            font-size: 16px;
+            color: #e0f2fe;
+        }
+        .info-meta {
+            font-size: 11px;
+            color: #8899bb;
+            letter-spacing: 0.3px;
+        }
+        .status-indicator {
+            padding: 6px 18px;
+            border-radius: 66px;
+            font-size: 12px;
+            font-weight: 590;
+            background: rgba(132, 204, 154, 0.09);
+            border: 1px solid rgba(122, 206, 144, 0.2);
+            color: #86efac;
+            backdrop-filter: blur(4px);
+        }
+
+        .monitor-section {
+            background: rgba(12, 20, 39, 0.5);
+            border-left: 3px solid #38bdf8;
+        }
+        .monitor-title {
+            font-weight: 670;
+            font-size: 16px;
+            color: #7dd3fc;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+        }
+        .monitor-content {
+            font-size: 13px;
+            color: #cbd5e1;
+            padding: 4px 0;
+        }
+
+        .algorithm-selector {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px 10px;
+            margin-bottom: 8px;
+        }
+        .algorithm-selector label {
+            font-weight: 510;
+            color: #94a3b8;
+            font-size: 13px;
+        }
+        .algorithm-selector select, .algorithm-selector input {
+            padding: 8px 14px;
+            border-radius: 40px;
+            border: 1px solid rgba(153, 176, 208, 0.2);
+            background: rgba(20, 29, 58, 0.6);
+            backdrop-filter: blur(8px);
+            color: #e2e8f0;
+            font-weight: 460;
+            font-size: 13px;
+            min-width: 110px;
+            transition: 0.2s;
+        }
+        .algorithm-selector select:focus {
+            border-color: #38bdf8;
+            outline: none;
+            box-shadow: 0 0 16px rgba(139, 174, 219, 0.15);
+        }
+        .algorithm-selector .btn, .flex-wrap .btn {
+            padding: 7px 18px;
+            border-radius: 60px;
+            border: none;
+            font-weight: 570;
+            font-size: 12px;
+            cursor: pointer;
+            background: rgba(37, 54, 92, 0.5);
+            backdrop-filter: blur(8px);
+            color: #d1dbe8;
+            border: 1px solid rgba(149, 169, 203, 0.12);
+            transition: 0.15s;
+            white-space: nowrap;
+        }
+        .btn-primary {
+            background: linear-gradient(140deg, #1e40af, #2563eb) !important;
+            color: white !important;
+            border-color: #3b82f6 !important;
+            box-shadow: 0 4px 14px rgba(146, 167, 223, 0.15);
+        }
+        .btn-success {
+            background: linear-gradient(140deg, #065f46, #059669) !important;
+            color: white !important;
+            border-color: #34d399 !important;
+        }
+        .btn-warning {
+            background: linear-gradient(140deg, #78350f, #d97706) !important;
+            color: white !important;
+            border-color: #fbbf24 !important;
+        }
+        .btn-danger {
+            background: linear-gradient(140deg, #7f1d1d, #dc2626) !important;
+            color: white !important;
+            border-color: #f87171 !important;
+        }
+        .btn-outline {
+            background: transparent !important;
+            border: 1px solid rgba(158, 171, 192, 0.15) !important;
+        }
+        .btn-outline:hover {
+            background: rgba(136, 155, 186, 0.08) !important;
+        }
+        .btn:disabled, .btn.locked {
+            opacity: 0.5;
+            filter: grayscale(0.3);
+        }
+        .lock-hint {
+            font-size: 11px;
+            color: #7892b0;
+        }
+        .hit-rate {
+            font-size: 12px;
+            color: #9ab0cc;
+            margin-left: auto;
+        }
+        .hit-rate span {
+            color: #b9d0f0;
+            font-weight: 630;
+        }
+
+        .ai.card {
+            background: rgba(9, 16, 33, 0.75);
+            border-image: linear-gradient(135deg, #38bdf8, #818cf8) 1;
+            border-radius: 28px;
+            border: 1px solid transparent;
+            background-clip: padding-box;
+            box-shadow: 0 8px 32px -6px rgba(137, 151, 218, 0.08);
+        }
+        .ai-title {
+            font-weight: 690;
+            font-size: 17px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #b6d4fe;
+        }
+        .algorithm-tag {
+            background: rgba(141, 185, 226, 0.10);
+            border: 1px solid #3882b9;
+            padding: 4px 14px;
+            border-radius: 72px;
+            font-size: 11px;
+            color: #93c5fd;
+        }
+        .ai-pill {
+            background: rgba(205, 178, 100, 0.08);
+            border: 1px solid #b48c49;
+            padding: 4px 14px;
+            border-radius: 60px;
+            color: #fcd34d;
+            font-weight: 490;
+            font-size: 12px;
+        }
+        .status-indicator.loading {
+            background: rgba(166, 159, 90, 0.08);
+            border-color: #b8873a;
+            color: #fbbf24;
+        }
+
+        .predict-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .star-tag, .ai-recommend-tag {
+            padding: 4px 16px;
+            border-radius: 666px;
+            font-size: 10px;
+            font-weight: 610;
+            letter-spacing: 0.5px;
+            background: linear-gradient(145deg, #1e4799, #3069d0);
+            color: white;
+            box-shadow: 0 0 12px rgba(84, 120, 210, 0.2);
+        }
+        .ai-recommend-tag {
+            background: linear-gradient(145deg, #a5620a, #d6850e);
+        }
+        .expect-badge {
+            background: rgba(164, 179, 202, 0.10);
+            border: 1px solid #3174b3;
+            padding: 4px 18px;
+            border-radius: 999px;
+            font-size: 13px;
+            color: #7cb9f0;
+        }
+
+        .answer-card {
+            background: rgba(24, 34, 64, 0.5);
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(122, 155, 200, 0.12);
+            border-radius: 20px;
+            padding: 10px 6px;
+            min-width: 70px;
+            flex: 1;
+            text-align: center;
+        }
+        .answer-card.blue {
+            border-color: #4396db;
+            box-shadow: 0 0 12px rgba(101, 137, 207, 0.08);
+        }
+        .answer-card.kill {
+            border-color: #f25767;
+            background: rgba(185, 74, 82, 0.08);
+        }
+        .answer-card .label {
+            font-size: 10px;
+            color: #859ec2;
+        }
+        .answer-card .value {
+            font-weight: 770;
+            font-size: 20px;
+            color: #e8f0fe;
+        }
+
+        .prediction-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 4px;
+            font-size: 12px;
+        }
+        .prediction-table th {
+            background: rgba(43, 69, 117, 0.2);
+            color: #84a9e0;
+            padding: 8px 4px;
+            font-weight: 565;
+            border-bottom: 1px solid rgba(87, 138, 199, 0.15);
+        }
+        .prediction-table td {
+            padding: 8px 4px;
+            text-align: center;
+            background: rgba(10, 18, 38, 0.2);
+            border-radius: 12px;
+            color: #c9dbf5;
+        }
+        .prediction-table .correct {
+            color: #4ade80;
+            font-weight: 655;
+        }
+        .prediction-table .wrong {
+            color: #f87171;
+            font-weight: 555;
+        }
+
+        .stats {
+            background: rgba(41, 89, 161, 0.08);
+            border: 1px solid #3466aa;
+            padding: 8px;
+            border-radius: 64px;
+            color: #7fb2ee;
+            font-weight: 545;
+        }
+
+        .ai-reason-bar {
+            background: rgba(217, 156, 52, 0.08);
+            border: 1px solid #b8933b;
+            border-radius: 124px;
+            padding: 8px 18px;
+            color: #fcd34d;
+            font-weight: 470;
+            backdrop-filter: blur(8px);
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 600px) {
+            .algorithm-selector {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .algorithm-selector .btn, .flex-wrap .btn {
+                width: 100%;
+                justify-content: center;
+            }
+            .hit-rate {
+                margin-left: 0;
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ====== 主应用 ====== -->
+    <div id="mainApp" class="container">
+        <!-- ====== 广告横幅 ====== -->
+        <div class="ad-banner">
+            <span class="emoji">📢</span>
+            <span><strong>色虎双组特码预测</strong> <span class="link">退一万步来讲 我失去的已经够多了 所以现在失去什么也无所谓了</span></span>
+            <span>色虎双组特码预测</span>
+            <span class="highlight">片刻柔情他骗不了人</span>
+        </div>
+
+        <!-- 错误提示 -->
+        <div id="error" class="error" style="display:none;"></div>
+
+        <!-- 顶部信息栏 -->
+        <div class="info-bar">
+            <div class="info-left">
+                <div class="info-avatar">🔮</div>
+                <div class="info-details">
+                    <div class="info-name">色虎双组特码预测</div>
+                    <div class="info-meta">数据实时更新</div>
+                </div>
+            </div>
+            <div class="status-indicator ready" id="api-status">API正常</div>
+        </div>
+
+        <!-- 当前开奖卡片 -->
+        <div class="card">
+            <div class="header">
+                <div class="logo">🔮 色虎双组特码预测</div>
+                <div class="small">杀组 = 本期不会开出的形态</div>
+            </div>
+            <div class="current">
+                <div class="period">最新开奖：<span id="cur-period">000000</span> 期</div>
+                <div class="nums"><span id="cur-nums">0+0+0=0</span><span id="cur-tag" class="badge">大+双</span></div>
+                <div class="opentime">开奖时间：<span id="cur-time">---- --:--:--</span></div>
+                <div id="cd" class="countdown">下一期开奖倒计时：<span id="cd-txt">00分00秒</span></div>
+            </div>
+        </div>
+
+        <!-- 算法监视器 -->
+        <div class="monitor-section">
+            <div class="monitor-title">📊 算法监视</div>
+            <div id="highest-winrate" class="monitor-content">目前算法胜率最高：计算中...</div>
+            <div id="most-consecutive" class="monitor-content">目前连中最多的算法：计算中...</div>
+        </div>
+
+        <!-- 控制区域（本源基数选择 + 操作按钮） -->
+        <div class="card">
+            <div class="algorithm-selector">
+                <label for="seedSelector">🎯 选择本源基数</label>
+                <select id="seedSelector" disabled>
+                    <option value="">-- 加载中 --</option>
+                </select>
+                <button class="btn btn-primary" id="lockSeedBtn">🔒 锁定本源基数</button>
+                <span class="lock-hint" id="lockHint">锁定后5期内不可切换</span>
+                <button class="btn btn-warning" id="aiSelectBtn">🤖 动态解局角e</button>
+                <button class="btn btn-outline" id="toggleModeBtn">📊 双组模式</button>
+                <span class="hit-rate">近30期命中率：<span id="fixedHitRate">--</span></span>
+            </div>
+            <div class="flex-wrap mt-2">
+                <button class="btn btn-success" id="scanBtn">🔍 扫描高命中本源基数</button>
+                <button class="btn btn-primary" id="predictBtn">✨ 立即预测</button>
+                <button class="btn btn-outline" id="refreshBtn">🔄 刷新数据</button>
+                <button class="btn btn-outline" id="mipaiBtn">🎴 眯牌刮卡</button>
+            </div>
+        </div>
+
+        <!-- AI推理条 -->
+        <div class="ai-reason-bar" id="aiReasonBar"></div>
+        <div class="card" style="margin-top:12px">
+            <div class="card-title">🧠 真正的 AI 模型分析 <span class="badge">云端接口</span></div>
+            <div id="realAiStatus" style="font-size:12px;color:#9fb3cc;line-height:1.7">检测 AI 服务中……</div>
+            <div style="font-size:11px;color:#8294ad;margin-top:6px">AI 通过后端调用模型；API 密钥只放在服务器环境变量，不写进网页。</div>
+        </div>
+
+        <!-- 预测结果卡片 -->
+        <div class="ai card">
+            <div class="ai-title">
+                本期预测结果
+                <span id="algorithm-tag" class="algorithm-tag">USDT</span>
+            </div>
+            <div class="ai-line">
+                <span id="ai-nextperiod" class="ai-pill warn">预测期数：000001</span>
+                <span id="status-indicator" class="status-indicator loading">正在加载数据...</span>
+            </div>
+            <!-- 动态预测面板 -->
+            <div id="predict-panel"></div>
+            <div class="card" style="margin-top:14px;background:rgba(15,22,42,.72);border:1px solid rgba(56,189,248,.28);">
+                <div class="card-title">∑ 黎曼 ζ(s) 数学实验引擎 <span class="badge">动态权重融合</span></div>
+                <div id="riemannPanel" style="font-size:12px;line-height:1.8;color:#b8c8df">等待历史数据载入后计算 ζ(s) 加权特征...</div>
+            </div>
+            <!-- 规则说明 -->
+            <div class="rules-box">
+                <div class="rules-title">📌 杀组预测规则</div>
+                <div class="rule-item">• 杀组 = 本期绝对不会开出的形态（例如杀小单 = 不会开小单）</div>
+                <div class="rule-item">• 双组推荐 = 根据杀组逻辑筛选的高概率组合</div>
+                <div class="rule-item">• AI融合投票：3个高命中本源基数投票，并结合 ζ(s) 历史加权评分</div>
+            </div>
+        </div>
+
+        <!-- 历史回测表格 -->
+        <div class="card" id="prediction-table-card">
+            <div class="table-title">📜 最近 30 期回测 (当前本源基数) <span id="historyAcc" class="algorithm-tag">--</span></div>
+            <table class="prediction-table">
+                <thead>
+                    <tr><th>期号</th><th>上期开奖</th><th>预测三组</th><th>实际开奖</th><th>结果</th></tr>
+                </thead>
+                <tbody id="historyBody"><tr><td colspan="5">加载中...</td></tr></tbody>
+            </table>
+            <div id="stats" class="stats">基础胜率：0/0 = 0.0%</div>
+        </div>
+    </div>
+
+    <script>
+        // ==================== 核心逻辑（js思解） ====================
+        (function() {
+            const SEQUENCES = [
+                [0, 3, 9, 12, 15, 18, 21, 24, 27],
+                [1, 4, 7, 10, 13, 16, 19, 22, 25],
+                [2, 5, 8, 11, 14, 17, 20, 23, 26]
+            ];
+            const RULES = {
+                same: { '小双': ['小双', '大双', '大单'], '小单': ['小单', '大单', '大双'], '大双': ['大双', '小双', '小单'],
+                    '大单': ['大单', '小单', '小双'] },
+                diff: { '小双': ['小双', '小单', '大单'], '小单': ['小单', '小双', '大双'], '大双': ['大双', '大单', '小单'],
+                    '大单': ['大单', '大双', '小双'] }
+            };
+
+            function getType(sum) { return (sum < 14 ? '小' : '大') + (sum % 2 === 0 ? '双' : '单'); }
+
+            function mulberry32(s) { let a = s; return () => { a = (a | 0) + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15,
+                    a | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; } }
+
+            function splitSum(n) { return n.toString().replace('.', '').split('').reduce((a, b) => a + parseInt(b), 0); }
+
+            function isSameSeq(a, b) { const ia = SEQUENCES.findIndex(s => s.includes(a)),
+                    ib = SEQUENCES.findIndex(s => s.includes(b)); return ia !== -1 && ia === ib; }
+
+            function getRawGroups(seed, item) {
+                const rng = mulberry32(seed + parseInt(item.expect));
+                const rand = Number(rng().toFixed(8));
+                const prod = rand * item.sum;
+                const finalSum = splitSum(prod.toFixed(3));
+                const type = getType(finalSum);
+                const randStr = rand.toFixed(8).split('.')[1].slice(0, 3);
+                const randSum = splitSum(randStr);
+                const same = isSameSeq(randSum, item.sum);
+                return same ? [...RULES.same[type]] : [...RULES.diff[type]];
+            }
+
+            function getOptimalKillPosition(seed, history, testLen = 30) {
+                const useLen = Math.min(testLen, history.length - 1);
+                if (useLen < 3) return 0;
+                let bestHits = -1,
+                    bestIdx = 0;
+                for (let killIdx = 0; killIdx < 3; killIdx++) {
+                    let hits = 0;
+                    for (let i = 0; i < useLen; i++) {
+                        const real = history[i],
+                            prev = history[i + 1];
+                        const groups = getRawGroups(seed, prev);
+                        const doubles = groups.filter((_, idx) => idx !== killIdx);
+                        if (real.sum === 13 || real.sum === 14 || doubles.includes(real.type)) hits++;
+                    }
+                    if (hits > bestHits) { bestHits = hits;
+                        bestIdx = killIdx; }
+                }
+                return bestIdx;
+            }
+
+            function calcThreeGroupAcc(seed, hist, len = 30) {
+                let hit = 0,
+                    n = Math.min(len, hist.length - 1);
+                for (let i = 0; i < n; i++) {
+                    const real = hist[i],
+                        prev = hist[i + 1];
+                    const groups = getRawGroups(seed, prev);
+                    if (real.sum === 13 || real.sum === 14 || groups.includes(real.type)) hit++;
+                }
+                return n ? Number((hit / n * 100).toFixed(2)) : 0;
+            }
+
+            const API_1 = 'https://super.pc28998.com/history/JND28';
+            const API_2 = 'https://pc28.help/api/kj.json?nbr=120';
+            let history = [],
+                countdownTimer, currentSeed = null,
+                scannedSeeds = [],
+                topSeedsAll = [],
+                scanning = false;
+            let viewMode = 'three',
+                aiActiveSeed = null,
+                aiActiveAccInfo = null,
+                lastScannedExpect = null;
+            let lockState = { active: false, lockedSeed: null, remainingPeriods: 0, nextLockSeed: null };
+            let rapidPollActive = false,
+                rapidPollTimer = null;
+            const $ = id => document.getElementById(id);
+
+            function parseApi1Data(json) {
+                if (json.code === 1 && Array.isArray(json.data)) {
+                    return json.data.map(item => {
+                        const nums = item.opencode.split(',').map(Number);
+                        const sum = nums.reduce((a, b) => a + b, 0);
+                        let opentime = item.opentime;
+                        if (typeof opentime === 'number') opentime = opentime < 1e10 ? opentime : Math.floor(
+                            opentime / 1000);
+                        else opentime = Math.floor(Date.now() / 1000);
+                        return { ...item, nums, sum, type: getType(sum), opentime };
+                    });
+                }
+                return null;
+            }
+
+            function parseApi2Data(json) {
+                if (Array.isArray(json.data)) {
+                    return json.data.map(item => {
+                        const nums = item.number.split('+').map(Number);
+                        const sum = nums.reduce((a, b) => a + b, 0);
+                        let opentime = new Date(item.date + ' ' + item.time).getTime() / 1000;
+                        if (isNaN(opentime)) opentime = Math.floor(Date.now() / 1000);
+                        return { expect: String(item.nbr), nums, sum, type: item.combination || getType(sum),
+                            opentime };
+                    });
+                }
+                return null;
+            }
+
+            async function fetchData() {
+                try {
+                    let data = null;
+                    try { const res = await fetch(API_1, { signal: AbortSignal.timeout(8000) });
+                        const json = await res.json();
+                        data = parseApi1Data(json); } catch (e) {}
+                    if (!data || data.length === 0) { try { const res = await fetch(API_2, { signal: AbortSignal
+                                .timeout(8000) });
+                            const json = await res.json();
+                            data = parseApi2Data(json); } catch (e) {} }
+                    if (data && data.length > 0) {
+                        history = data.slice(0, 60);
+                        updateDisplay();
+                        startCountdown();
+                        const latestExpect = history[0].expect;
+                        if (latestExpect !== lastScannedExpect) {
+                            lastScannedExpect = latestExpect;
+                            await autoScanAndHandleLock();
+                        }
+                        if (currentSeed) updateAllKeepAI(currentSeed);
+                        updateAlgorithmMonitor();
+                    }
+                } catch (e) { console.log('数据获取中...'); }
+            }
+
+            function updateDisplay() {
+                if (!history.length) return;
+                const l = history[0];
+                $('cur-period').textContent = l.expect;
+                $('cur-nums').textContent = `${l.nums.join('+')}=${l.sum}`;
+                $('cur-tag').textContent = l.type;
+                $('cur-time').textContent = l.opentime;
+            }
+
+            function startCountdown() {
+                clearInterval(countdownTimer);
+                if (!history.length) return;
+                const next = (history[0].opentime + 210) * 1000;
+                const upd = () => {
+                    const d = next - Date.now();
+                    if (d <= 0) { $('cd-txt').textContent = '数据刷新中';
+                        clearInterval(countdownTimer);
+                        fetchData();
+                        startRapidPoll(); return; }
+                    const m = Math.floor(d / 60000),
+                        s = Math.floor((d % 60000) / 1000);
+                    $('cd-txt').textContent = `${m.toString().padStart(2,'0')}分${s.toString().padStart(2,'0')}秒`;
+                    if (d < 15000 && !rapidPollActive) startRapidPoll();
+                };
+                upd();
+                countdownTimer = setInterval(upd, 1000);
+            }
+
+            function startRapidPoll() {
+                if (rapidPollActive) return;
+                rapidPollActive = true;
+                if (rapidPollTimer) clearInterval(rapidPollTimer);
+                rapidPollTimer = setInterval(() => { if (!history.length) return; const next = (history[0].opentime +
+                        210) * 1000; if (Date.now() >= next) fetchData(); }, 3000);
+                setTimeout(() => { if (rapidPollTimer) clearInterval(rapidPollTimer);
+                    rapidPollActive = false; }, 45000);
+            }
+
+            function getTrendStats(hist, lookback = 10) { const n = Math.min(lookback, hist.length); const count = { '小双': 0,
+                    '小单': 0, '大双': 0, '大单': 0 }; for (let i = 0; i < n; i++) count[hist[i].type]++; return { count,
+                    total: n }; }
+
+            // 渲染预测面板
+            function renderPredict(fusionData = null) {
+                const panel = $('predict-panel');
+                if (!panel) return;
+                if (!history.length) { panel.innerHTML = '<div style="color:var(--muted);padding:10px;text-align:center;">无数据</div>'; return; }
+                const last = history[0];
+                const nextExpect = (parseInt(last.expect) + 1).toString();
+                if (fusionData) {
+                    const { seeds, kill, doubles, freq, scores, zeta } = fusionData;
+                    let html =
+                        `<div class="predict-header"><span class="predict-title"><span class="star-tag">🤖 AI融合</span> 3本源基数投票 <span class="ai-recommend-tag">融合</span></span><span class="expect-badge">${nextExpect}</span></div>`;
+                    html +=
+                        `<div class="answer-row"><div class="answer-card kill"><div class="label">杀组 (最少票)</div><div class="value">${kill}</div></div></div>`;
+                    html += `<div class="answer-row">`;
+                    doubles.forEach(d => { html +=
+                            `<div class="answer-card blue"><div class="label">推荐双组</div><div class="value">${d}</div></div>`
+                            ; });
+                    html += `</div>`;
+                    let detail = '本源基数投票：';
+                    seeds.forEach(s => { const g = getRawGroups(s, last);
+                        detail += `${s}:${g.join(',')} `; });
+                    html += `<div class="predict-extra">${detail}<br>ζ(s)融合评分：${scores ? Object.entries(scores).sort((a,b)=>b[1]-a[1]).map(([g,v])=>g+' '+v.toFixed(3)).join('｜') : '计算中'}<br>历史权重样本：${zeta ? zeta.sample : 0}期 · 原算法60% + ζ(s)40%</div>`;
+                    if (fusionData.aiAnalysis) {
+                        const a = fusionData.aiAnalysis;
+                        html += `<div class="predict-extra" style="margin-top:8px;border-top:1px solid rgba(56,189,248,.25);padding-top:8px"><b>🧠 云端AI模型分析</b><br>模型：${a.model || '已连接'} · 综合置信度：${Number(a.confidence||0)}%<br>${(a.reasoning||'').replace(/[<>]/g,'')}<br><span style="color:#fbbf24">注意：AI给出的是历史数据分析意见，不代表真实开奖概率。</span></div>`;
+                    }
+                    panel.innerHTML = html;
+                    return;
+                }
+                if (!currentSeed) { panel.innerHTML = '<div style="color:var(--muted);padding:10px;text-align:center;">请先扫描本源基数</div>'; return; }
+                const groups = getRawGroups(currentSeed, last);
+                const killIdx = getOptimalKillPosition(currentSeed, history, 30);
+                const kill = groups[killIdx];
+                const doubles = groups.filter((_, i) => i !== killIdx);
+                const stats = getTrendStats(history, 10);
+                const trendSummary = Object.entries(stats.count).filter(([, c]) => c > 0).map(([t, c]) => `${t}${c}`).join(
+                    ' | ') || '数据不足';
+                const isAiRec = (aiActiveSeed === currentSeed);
+                const lockTag = lockState.active && lockState.lockedSeed === currentSeed ?
+                    ' <span class="ai-recommend-tag">🔒 锁定中</span>' : '';
+                let html = '';
+                const aiBadge = isAiRec ? ' <span class="ai-recommend-tag">🤖 AI推荐</span>' : '';
+                if (viewMode === 'three') {
+                    html =
+                        `<div class="predict-header"><span class="predict-title"><span class="star-tag">⚡ 大风吹 ai</span> 当前本源基数预测${aiBadge}${lockTag}</span><span class="expect-badge">${nextExpect}</span></div>
+            <div class="answer-row"><div class="answer-card blue"><div class="label">三组 1</div><div class="value">${groups[0]}</div></div><div class="answer-card blue"><div class="label">三组 2</div><div class="value">${groups[1]}</div></div><div class="answer-card blue"><div class="label">三组 3</div><div class="value">${groups[2]}</div></div></div>`;
+                } else {
+                    html =
+                        `<div class="predict-header"><span class="predict-title"><span class="star-tag">⚡ 大风吹 ai</span> 当前本源基数预测${aiBadge}${lockTag}</span><span class="expect-badge">${nextExpect}</span></div>
+            <div class="answer-row"><div class="answer-card kill"><div class="label">杀组</div><div class="value">${kill}</div></div></div>
+            <div class="answer-row"><div class="answer-card blue"><div class="label">双组 1</div><div class="value">${doubles[0]}</div></div><div class="answer-card blue"><div class="label">双组 2</div><div class="value">${doubles[1]}</div></div></div>`;
+                }
+                html +=
+                    `<div class="predict-extra"><span>上期和值尾数：<strong>${last.sum%10}</strong></span><span>→ 当前本源基数：<strong>${currentSeed}</strong></span><span class="trend-mini">📊 近10期走势：${trendSummary}</span></div>`;
+                panel.innerHTML = html;
+            }
+
+            function renderBacktest() {
+                const tbody = $('historyBody');
+                if (!history.length || !currentSeed) { tbody.innerHTML = '<tr><td colspan="5">暂无数据</td></tr>'; return; }
+                const max = Math.min(30, history.length - 1);
+                const killIdx = getOptimalKillPosition(currentSeed, history, 30);
+                let hitCount = 0,
+                    html = '';
+                for (let i = 0; i < max; i++) {
+                    const real = history[i],
+                        prev = history[i + 1];
+                    const groups = getRawGroups(currentSeed, prev);
+                    let predictHtml = '',
+                        isHit = false;
+                    if (viewMode === 'three') {
+                        predictHtml =
+                            `<span class="tag-blue">${groups[0]}</span> <span class="tag-gold">${groups[1]}</span> <span class="tag-gold">${groups[2]}</span>`;
+                        isHit = (real.sum === 13 || real.sum === 14 || groups.includes(real.type));
+                    } else {
+                        const kill = groups[killIdx];
+                        const doubles = groups.filter((_, idx) => idx !== killIdx);
+                        predictHtml =
+                            `<span class="tag-gold" style="background:#fef2f2;border-color:#ef4444;color:#991b1b;">杀:${kill}</span> <span class="tag-blue">${doubles[0]}</span> <span class="tag-blue">${doubles[1]}</span>`;
+                        isHit = (real.sum === 13 || real.sum === 14) ? true : doubles.includes(real.type);
+                    }
+                    if (isHit) hitCount++;
+                    const prevStr = `${real.nums.join('+')}=${real.sum}<br>${real.type}`;
+                    const hitClass = isHit ? 'correct' : 'wrong';
+                    const hitText = isHit ? '正确' : '错误';
+                    html +=
+                        `<tr><td>${real.expect}</td><td>${prevStr}</td><td>${predictHtml}</td><td>${prevStr}</td><td class="${hitClass}">${hitText}</td></tr>`;
+                }
+                const acc = max ? ((hitCount / max) * 100).toFixed(2) : 0;
+                $('historyAcc').innerHTML = `命中率：${acc}% (${hitCount}/${max})`;
+                $('fixedHitRate').textContent = `${acc}% (${hitCount}/${max})`;
+                $('stats').textContent = `基础胜率：${hitCount}/${max} = ${acc}%`;
+                tbody.innerHTML = html;
+            }
+
+            function updateAll(seed) {
+                currentSeed = seed;
+                aiActiveSeed = null;
+                aiActiveAccInfo = null;
+                $('seedSelector').value = seed;
+                $('seedSelector').classList.add('blue-bg');
+                $('seedSelector').classList.remove('ai-highlight');
+                $('aiReasonBar').classList.remove('show');
+                renderPredict();
+                renderBacktest();
+                updateAlgorithmMonitor();
+            }
+
+            function updateAllKeepAI(seed) {
+                if (aiActiveSeed !== null && aiActiveSeed === seed) {
+                    currentSeed = seed;
+                    $('seedSelector').value = seed;
+                    $('seedSelector').classList.add('blue-bg', 'ai-highlight');
+                    renderPredict();
+                    renderBacktest();
+                    if (aiActiveAccInfo) $('fixedHitRate').textContent = aiActiveAccInfo;
+                    ensureSeedInSelector(seed);
+                    updateAlgorithmMonitor();
+                    return;
+                }
+                if (aiActiveSeed !== null && aiActiveSeed !== seed) {
+                    const stillValid = scannedSeeds.includes(aiActiveSeed) || topSeedsAll.some(s => s.seed ===
+                    aiActiveSeed);
+                    if (stillValid) {
+                        currentSeed = aiActiveSeed;
+                        $('seedSelector').value = aiActiveSeed;
+                        $('seedSelector').classList.add('blue-bg', 'ai-highlight');
+                        renderPredict();
+                        renderBacktest();
+                        if (aiActiveAccInfo) $('fixedHitRate').textContent = aiActiveAccInfo;
+                        ensureSeedInSelector(aiActiveSeed);
+                        updateAlgorithmMonitor();
+                        return;
+                    } else {
+                        aiActiveSeed = null;
+                        aiActiveAccInfo = null;
+                        $('aiReasonBar').classList.remove('show');
+                        $('seedSelector').classList.remove('ai-highlight');
+                    }
+                }
+                updateAll(seed);
+            }
+
+            function updateAllWithAI(seed, reasonText) {
+                currentSeed = seed;
+                aiActiveSeed = seed;
+                $('seedSelector').value = seed;
+                $('seedSelector').classList.add('blue-bg', 'ai-highlight');
+                if (reasonText) {
+                    $('aiReasonBar').innerHTML = '🤖 ' + reasonText;
+                    $('aiReasonBar').classList.add('show');
+                }
+                renderPredict();
+                renderBacktest();
+                ensureSeedInSelector(seed);
+                const accInfo = topSeedsAll.find(s => s.seed === seed);
+                aiActiveAccInfo = `AI推荐本源基数: ${seed}${accInfo?' (命中率'+accInfo.acc.toFixed(1)+'%)':''}`;
+                $('fixedHitRate').textContent = aiActiveAccInfo;
+                updateAlgorithmMonitor();
+            }
+
+            function ensureSeedInSelector(seed) {
+                const sel = $('seedSelector');
+                const existing = Array.from(sel.options).find(o => o.value == seed);
+                if (!existing) {
+                    const opt = document.createElement('option');
+                    opt.value = seed;
+                    opt.textContent = `🔒 锁定本源基数 ${seed}`;
+                    opt.style.color = 'var(--primary)';
+                    opt.style.fontWeight = '600';
+                    sel.appendChild(opt);
+                }
+                sel.value = seed;
+            }
+
+            function syncSelectorWithScanned() {
+                const sel = $('seedSelector');
+                const currentVal = sel.value;
+                sel.innerHTML = scannedSeeds.length ? '' : '<option value="">-- 无100%本源基数 --</option>';
+                scannedSeeds.forEach((s, i) => {
+                    const o = document.createElement('option');
+                    o.value = s;
+                    o.textContent = `#${i} 本源基数 ${s}`;
+                    sel.appendChild(o);
+                });
+                if (currentVal && Array.from(sel.options).some(o => o.value == currentVal)) sel.value = currentVal;
+            }
+
+            function updateLockUI() {
+                const btn = $('lockSeedBtn'),
+                    hint = $('lockHint'),
+                    selector = $('seedSelector');
+                if (lockState.active) {
+                    btn.textContent = `🔒 已锁定(剩余${lockState.remainingPeriods}期)`;
+                    btn.classList.add('locked');
+                    btn.disabled = true;
+                    selector.disabled = true;
+                    hint.textContent = '锁定中，不可切换本源基数';
+                    hint.style.color = 'var(--danger)';
+                } else {
+                    btn.textContent = '🔒 锁定本源基数';
+                    btn.classList.remove('locked');
+                    btn.disabled = false;
+                    selector.disabled = false;
+                    hint.textContent = '锁定后5期内不可切换';
+                    hint.style.color = 'var(--muted)';
+                }
+            }
+
+            function getThirdSeedFromList() {
+                const list = scannedSeeds.length >= 3 ? scannedSeeds : topSeedsAll.map(s => s.seed);
+                if (list.length >= 3) return list[2];
+                if (list.length > 0) return list[0];
+                return null;
+            }
+
+            async function autoScanAndHandleLock() {
+                if (scanning) return;
+                scanning = true;
+                try {
+                    scannedSeeds = [];
+                    topSeedsAll = [];
+                    for (let s = 1000; s <= 50000; s += 500) {
+                        const end = Math.min(s + 499, 50000);
+                        await new Promise(r => setTimeout(() => {
+                            for (let seed = s; seed <= end; seed++) {
+                                const acc = calcThreeGroupAcc(seed, history, 30);
+                                if (acc >= 85) {
+                                    topSeedsAll.push({ seed, acc });
+                                    if (topSeedsAll.length > 80) { topSeedsAll.sort((a, b) => b.acc - a
+                                        .acc);
+                                        topSeedsAll = topSeedsAll.slice(0, 60); }
+                                }
+                                if (acc === 100) scannedSeeds.push(seed);
+                            }
+                            r();
+                        }, 0));
+                    }
+                    topSeedsAll.sort((a, b) => b.acc - a.acc);
+                    if (topSeedsAll.length > 50) topSeedsAll = topSeedsAll.slice(0, 50);
+                } finally { scanning = false; }
+                syncSelectorWithScanned();
+                if (aiActiveSeed !== null) {
+                    const stillValid = scannedSeeds.includes(aiActiveSeed) || topSeedsAll.some(s => s.seed ===
+                        aiActiveSeed);
+                    if (stillValid) {
+                        updateAllKeepAI(aiActiveSeed);
+                        updateLockUI();
+                        const accInfo = topSeedsAll.find(s => s.seed === aiActiveSeed);
+                        if (aiActiveAccInfo && accInfo) aiActiveAccInfo =
+                            `AI推荐本源基数: ${aiActiveSeed} (命中率${accInfo.acc.toFixed(1)}%)`;
+                        $('fixedHitRate').textContent = aiActiveAccInfo || '';
+                        updateAlgorithmMonitor();
+                        return;
+                    } else {
+                        aiActiveSeed = null;
+                        aiActiveAccInfo = null;
+                        $('aiReasonBar').classList.remove('show');
+                        $('seedSelector').classList.remove('ai-highlight');
+                    }
+                }
+                if (lockState.active) {
+                    lockState.remainingPeriods--;
+                    if (lockState.remainingPeriods <= 0) {
+                        const newSeed = getThirdSeedFromList();
+                        if (newSeed) {
+                            const cont = confirm(`锁定5期已到期。新一期第3个本源基数为 ${newSeed}。\n是否继续锁定5期？`);
+                            if (cont) {
+                                lockState.lockedSeed = newSeed;
+                                lockState.remainingPeriods = 5;
+                                lockState.active = true;
+                                updateAll(newSeed);
+                            } else {
+                                lockState.active = false;
+                                lockState.lockedSeed = null;
+                                lockState.remainingPeriods = 0;
+                                if (scannedSeeds.length >= 11) updateAll(scannedSeeds[10]);
+                                else if (scannedSeeds.length) updateAll(scannedSeeds[0]);
+                                else if (topSeedsAll.length > 0) updateAll(topSeedsAll[0].seed);
+                            }
+                        } else {
+                            lockState.active = false;
+                            alert('可用本源基数不足3个，已自动解锁。');
+                            if (scannedSeeds.length) updateAll(scannedSeeds[0]);
+                            else if (topSeedsAll.length > 0) updateAll(topSeedsAll[0].seed);
+                        }
+                    } else {
+                        if (lockState.lockedSeed && (scannedSeeds.includes(lockState.lockedSeed) || topSeedsAll.some(
+                                s => s.seed === lockState.lockedSeed))) {
+                            updateAll(lockState.lockedSeed);
+                        } else {
+                            lockState.active = false;
+                            alert('锁定的本源基数已不在高命中列表中，自动解锁。');
+                            if (scannedSeeds.length >= 11) updateAll(scannedSeeds[10]);
+                            else if (scannedSeeds.length) updateAll(scannedSeeds[0]);
+                            else if (topSeedsAll.length > 0) updateAll(topSeedsAll[0].seed);
+                        }
+                    }
+                } else {
+                    if (!currentSeed || !(scannedSeeds.includes(currentSeed) || topSeedsAll.some(s => s.seed ===
+                            currentSeed))) {
+                        if (scannedSeeds.length >= 11) updateAll(scannedSeeds[10]);
+                        else if (scannedSeeds.length) updateAll(scannedSeeds[0]);
+                        else if (topSeedsAll.length > 0) updateAll(topSeedsAll[0].seed);
+                    }
+                }
+                updateLockUI();
+                const accInfo = scannedSeeds.length ? `100%本源基数: ${scannedSeeds.length}个` : (topSeedsAll.length ?
+                    `最高${topSeedsAll[0].acc.toFixed(1)}%` : '--');
+                if (aiActiveSeed === null) $('fixedHitRate').textContent = accInfo;
+                updateAlgorithmMonitor();
+            }
+
+            async function manualScan() {
+                if (scanning) return;
+                if (history.length < 31) { alert('需要至少31期数据'); return; }
+                aiActiveSeed = null;
+                aiActiveAccInfo = null;
+                $('aiReasonBar').classList.remove('show');
+                $('seedSelector').classList.remove('ai-highlight');
+                $('scanBtn').disabled = true;
+                $('scanBtn').textContent = '⏳ 扫描中...';
+                await autoScanAndHandleLock();
+                $('scanBtn').disabled = false;
+                $('scanBtn').textContent = '🔍 重新扫描';
+            }
+
+            function toggleLock() {
+                if (lockState.active) return;
+                aiActiveSeed = null;
+                aiActiveAccInfo = null;
+                $('aiReasonBar').classList.remove('show');
+                $('seedSelector').classList.remove('ai-highlight');
+                const thirdSeed = getThirdSeedFromList();
+                if (!thirdSeed) { alert('可用本源基数不足3个，无法锁定'); return; }
+                lockState.active = true;
+                lockState.lockedSeed = thirdSeed;
+                lockState.remainingPeriods = 5;
+                updateAll(thirdSeed);
+                updateLockUI();
+                $('fixedHitRate').textContent = `已锁定本源基数: ${thirdSeed} (剩余5期)`;
+            }
+
+            // ===== 黎曼 ζ(s) 有限级数历史特征：作为辅助排序，不是开奖定理 =====
+            const RIEMANN_S = 1.35;
+            function riemannZetaFeatures(data) {
+                const types = ['小双','小单','大双','大单'];
+                const n = Math.min(data.length, 60);
+                const weights = types.reduce((o,t)=>(o[t]=0,o),{});
+                let total = 0;
+                for (let i=0;i<n;i++) {
+                    const w = 1 / Math.pow(i+1, RIEMANN_S);
+                    if (weights[data[i].type] !== undefined) weights[data[i].type] += w;
+                    total += w;
+                }
+                const rates = {};
+                types.forEach(t => rates[t] = total ? weights[t]/total : 0.25);
+                return {rates, sample:n, s:RIEMANN_S, normalizer:total};
+            }
+            function getRiemannRank(groups, data) {
+                const z = riemannZetaFeatures(data);
+                const base = {};
+                groups.forEach((g,i)=>base[g] = Math.max(base[g]||0, 1 - i*0.08));
+                const ranked = groups.map(g => ({group:g, legacy:base[g]||0.5, zeta:z.rates[g]||0,
+                    score:(base[g]||0.5)*0.60 + (z.rates[g]||0)*0.40}))
+                    .sort((a,b)=>b.score-a.score);
+                return {ranked,zeta:z};
+            }
+            function renderRiemannPanel() {
+                const el = $('riemannPanel'); if (!el) return;
+                if (!history.length) return;
+                const z = riemannZetaFeatures(history);
+                const ranked = Object.entries(z.rates).sort((a,b)=>b[1]-a[1]);
+                el.innerHTML = `<div>样本：最近 ${z.sample} 期　参数：s=${z.s.toFixed(2)}　有限级数权重：1/n<sup>s</sup></div>`+
+                    ranked.map(([g,v])=>`<div style="display:flex;align-items:center;gap:8px;margin:5px 0"><span style="width:42px">${g}</span><div style="height:7px;flex:1;background:#25334d;border-radius:9px;overflow:hidden"><i style="display:block;width:${(v*100).toFixed(1)}%;height:100%;background:linear-gradient(90deg,#8b5cf6,#22d3ee)"></i></div><b>${(v*100).toFixed(1)}%</b></div>`).join('')+
+                    `<div style="margin-top:8px;color:#8fa4c4">融合权重：原动态算法 60% + ζ(s) 历史加权 40%。此特征仅用于历史排序实验，不代表真实开奖概率或准确率保证。</div>`;
+            }
+
+            function getFusionPrediction() {
+                let seeds = topSeedsAll.slice(0, 3).map(s => s.seed);
+                if (seeds.length < 3) {
+                    for (let s of scannedSeeds) {
+                        if (seeds.length >= 3) break;
+                        if (!seeds.includes(s)) seeds.push(s);
+                    }
+                }
+                if (seeds.length === 0) return null;
+                const last = history[0];
+                const zeta = riemannZetaFeatures(history);
+                const scores = {'小双':0,'小单':0,'大双':0,'大单':0};
+                const freq = {'小双':0,'小单':0,'大双':0,'大单':0};
+                seeds.forEach(seed => {
+                    const groups = getRawGroups(seed, last);
+                    const ranked = getRiemannRank(groups, history).ranked;
+                    ranked.forEach(item => { scores[item.group] += item.score; freq[item.group]++; });
+                });
+                const entries = Object.keys(scores).map(group => ({group,score:scores[group],votes:freq[group]}))
+                    .sort((a,b)=>b.score-a.score || b.votes-a.votes || a.group.localeCompare(b.group));
+                const doubleTypes = entries.slice(0,2).map(x=>x.group);
+                const killType = entries[3].group;
+                return { seeds, kill: killType, doubles: doubleTypes, freq, scores, zeta };
+            }
+
+            async function aiFusionSelect() {
+                if (lockState.active) { alert('锁定期间无法使用AI融合，请等待锁定到期'); return; }
+                if (scanning) { alert('扫描进行中，请稍候...'); return; }
+                if (history.length < 31) { alert('需要至少31期数据'); return; }
+                const btn = $('aiSelectBtn');
+                const reasonBar = $('aiReasonBar');
+                btn.disabled = true;
+                btn.textContent = '🧠 AI模型分析中…';
+                reasonBar.classList.add('show');
+                reasonBar.textContent = '正在整理历史开奖、动态杀组、三基数投票及黎曼加权特征，并请求云端AI模型…';
+                try {
+                    const fusion = getFusionPrediction();
+                    if (!fusion) throw new Error('未找到足够本源基数');
+                    const historyPayload = history.slice(0, 80).map(x => ({
+                        expect: String(x.expect), numbers: x.numbers || x.openCode || '',
+                        sum: Number(x.sum), type: String(x.type)
+                    }));
+                    const response = await fetch('/api/analyze', {
+                        method: 'POST', headers: {'Content-Type':'application/json'},
+                        body: JSON.stringify({
+                            history: historyPayload,
+                            algorithm: {seeds:fusion.seeds, kill:fusion.kill, doubles:fusion.doubles,
+                                scores:fusion.scores, votes:fusion.freq,
+                                zetaRates:fusion.zeta.rates, zetaSample:fusion.zeta.sample}
+                        })
+                    });
+                    const result = await response.json().catch(()=>({}));
+                    if (!response.ok) throw new Error(result.error || `AI服务请求失败 (${response.status})`);
+                    if (!result || !['小双','小单','大双','大单'].includes(result.kill) ||
+                        !Array.isArray(result.doubles) || result.doubles.length !== 2 ||
+                        result.doubles.some(x=>!['小双','小单','大双','大单'].includes(x))) {
+                        throw new Error('AI返回格式不正确，请检查服务端模型配置');
+                    }
+                    fusion.kill = result.kill;
+                    fusion.doubles = result.doubles;
+                    fusion.aiAnalysis = result;
+                    renderPredict(fusion);
+                    reasonBar.innerHTML = `🧠 已连接真实AI模型：${(result.model||'AI模型')}｜AI建议杀组：${result.kill}｜双组：${result.doubles.join('、')}｜置信度：${Number(result.confidence||0)}%`;
+                    $('fixedHitRate').textContent = '真实AI + 三基数 + ζ(s)';
+                    const status = $('realAiStatus');
+                    if (status) status.textContent = `AI接口已连接 · 最近一次分析成功 · 模型：${result.model||'服务端模型'}`;
+                    updateAlgorithmMonitor();
+                } catch (err) {
+                    reasonBar.textContent = `⚠️ 真实AI调用失败：${err.message}。当前没有伪装成AI的随机进度；请先按部署说明启动后端并配置模型API密钥。`;
+                    const status = $('realAiStatus');
+                    if (status) status.textContent = `AI尚未连接：${err.message}`;
+                    alert(`真实AI调用失败：${err.message}`);
+                } finally {
+                    btn.disabled = false;
+                    btn.textContent = '🤖 真实AI融合预测';
+                }
+            }
+
+            function toggleMode() {
+                viewMode = viewMode === 'three' ? 'double' : 'three';
+                $('toggleModeBtn').textContent = viewMode === 'double' ? '📊 三组模式' : '📊 双组模式';
+                $('toggleModeBtn').classList.toggle('active', viewMode === 'double');
+                if (currentSeed && !aiActiveSeed) renderPredict();
+                else if (currentSeed && aiActiveSeed) renderPredict();
+                renderBacktest();
+            }
+
+            function updateAlgorithmMonitor() {
+                renderRiemannPanel();
+                if (!history.length || !currentSeed) {
+                    $('highest-winrate').innerHTML = '🏆 最高胜率：等待数据...';
+                    $('most-consecutive').innerHTML = '🔥 最长连中：等待数据...';
+                    return;
+                }
+                const acc = calcThreeGroupAcc(currentSeed, history, 30);
+                const hitText = acc > 0 ? `${acc.toFixed(1)}%` : '--';
+                $('highest-winrate').innerHTML = `🏆 当前本源基数命中率：${hitText}`;
+                const fusionStatus = aiActiveSeed ? `AI融合推荐本源基数 ${aiActiveSeed}` : '未使用AI融合';
+                $('most-consecutive').innerHTML = `🔥 ${fusionStatus}`;
+            }
+
+            // ==================== 刮卡模态框 ====================
+            function showScratchModal() {
+                if (!history.length) { alert('暂无开奖数据'); return; }
+                const latest = history[0];
+                const numStr = latest.nums.join('+') + '=' + latest.sum;
+                const openTime = latest.opentime ? new Date(latest.opentime * 1000).toLocaleString('zh-CN') : '未知';
+                const existing = document.querySelector('.half-modal-overlay');
+                if (existing) existing.remove();
+                const overlay = document.createElement('div');
+                overlay.className = 'half-modal-overlay';
+                overlay.innerHTML = `
+            <div class="half-modal" style="text-align:center;">
+                <button class="modal-close" id="scratchModalClose">✕</button>
+                <div class="modal-title">🎴 眯牌刮卡</div>
+                <div class="scratch-container" id="scratchContainer" style="height:140px;">
+                    <div class="scratch-result" id="scratchResult">
+                        <span id="scratchNumText">${numStr}</span>
+                        <span class="scratch-sum">和值类型：${latest.type}</span>
+                    </div>
+                    <canvas class="scratch-canvas" id="scratchCanvas"></canvas>
+                </div>
+                <div class="scratch-time">📅 开奖时间：${openTime}</div>
+                <div style="color:var(--muted);font-size:9px;margin-top:6px;">👆 用手指刮开涂层查看开奖号码</div>
+            </div>`;
+                document.body.appendChild(overlay);
+                overlay.addEventListener('click', function(e) { if (e.target === overlay) overlay.remove(); });
+                overlay.querySelector('#scratchModalClose').addEventListener('click', () => overlay.remove());
+                setTimeout(() => initScratchCanvas(), 200);
+            }
+
+            function initScratchCanvas() {
+                const container = document.getElementById('scratchContainer');
+                const canvas = document.getElementById('scratchCanvas');
+                if (!container || !canvas) return;
+                const rect = container.getBoundingClientRect();
+                const w = rect.width,
+                    h = rect.height || 140;
+                canvas.width = w;
+                canvas.height = h;
+                canvas.style.width = w + 'px';
+                canvas.style.height = h + 'px';
+                const ctx = canvas.getContext('2d');
+                const grad = ctx.createLinearGradient(0, 0, w, h);
+                grad.addColorStop(0, '#2a5a8a');
+                grad.addColorStop(0.3, '#3b6da8');
+                grad.addColorStop(0.5, '#4a7ab5');
+                grad.addColorStop(0.7, '#355d85');
+                grad.addColorStop(1, '#2a4a6a');
+                ctx.fillStyle = grad;
+                ctx.fillRect(0, 0, w, h);
+                ctx.fillStyle = 'rgba(180,200,220,0.2)';
+                for (let i = 0; i < w; i += 18) ctx.fillRect(i, 0, 8, h);
+                ctx.fillStyle = 'rgba(100,130,160,0.3)';
+                for (let j = 0; j < h; j += 14) ctx.fillRect(0, j, w, 6);
+                ctx.fillStyle = 'rgba(200,215,230,0.7)';
+                ctx.font = 'bold 16px -apple-system, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText('刮开查看号码', w / 2, h / 2);
+                let isDrawing = false;
+
+                function getPos(e) {
+                    const r = canvas.getBoundingClientRect();
+                    const x = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
+                    const y = (e.touches ? e.touches[0].clientY : e.clientY) - r.top;
+                    return { x, y };
+                }
+
+                function scratch(e) {
+                    if (!isDrawing) return;
+                    e.preventDefault();
+                    const { x, y } = getPos(e);
+                    ctx.globalCompositeOperation = 'destination-out';
+                    ctx.beginPath();
+                    ctx.arc(x, y, 22, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.globalCompositeOperation = 'source-over';
+                }
+
+                function startDraw(e) { isDrawing = true;
+                    scratch(e); }
+
+                function stopDraw() { isDrawing = false; }
+                canvas.addEventListener('mousedown', startDraw);
+                canvas.addEventListener('mousemove', scratch);
+                canvas.addEventListener('mouseup', stopDraw);
+                canvas.addEventListener('mouseleave', stopDraw);
+                canvas.addEventListener('touchstart', startDraw, { passive: false });
+                canvas.addEventListener('touchmove', scratch, { passive: false });
+                canvas.addEventListener('touchend', stopDraw);
+                canvas.addEventListener('touchcancel', stopDraw);
+            }
+
+            // ==================== 事件绑定 ====================
+            $('scanBtn').addEventListener('click', manualScan);
+            $('lockSeedBtn').addEventListener('click', toggleLock);
+            $('aiSelectBtn').addEventListener('click', aiFusionSelect);
+            $('predictBtn').addEventListener('click', () => {
+                if (currentSeed) updateAll(currentSeed);
+                else alert('请先扫描本源基数或使用AI融合');
+            });
+            $('refreshBtn').addEventListener('click', fetchData);
+            $('mipaiBtn').addEventListener('click', showScratchModal);
+            $('toggleModeBtn').addEventListener('click', toggleMode);
+
+            $('seedSelector').addEventListener('change', function(e) {
+                if (lockState.active) { alert('锁定期间无法切换本源基数！');
+                    this.value = currentSeed; return; }
+                if (e.target.value) {
+                    aiActiveSeed = null;
+                    aiActiveAccInfo = null;
+                    $('aiReasonBar').classList.remove('show');
+                    $('seedSelector').classList.remove('ai-highlight');
+                    updateAll(parseInt(e.target.value));
+                }
+            });
+
+            // 添加样式补丁（用于tag）
+            const stylePatch = document.createElement('style');
+            stylePatch.textContent = `
+            .tag-blue { background: var(--primary-weak); border: 1px solid var(--border); padding: 1px 8px; border-radius: 12px; color: var(--primary); font-weight: 600; font-size: 11px; }
+            .tag-gold { background: #fff7ed; border: 1px solid #fed7aa; padding: 1px 8px; border-radius: 12px; color: #92400e; font-weight: 600; font-size: 11px; }
+          `;
+            document.head.appendChild(stylePatch);
+
+            // 检测真实AI后端是否已启动（不使用随机进度模拟）
+            fetch('/api/health').then(r=>r.json()).then(d=>{
+                const el=$('realAiStatus'); if(el) el.textContent=d.configured ? `AI服务在线 · 模型：${d.model}` : 'AI服务在线，但尚未配置模型API密钥。请按随附 README 配置服务器。';
+            }).catch(()=>{ const el=$('realAiStatus'); if(el) el.textContent='AI后端未启动。请使用随附 server.js 启动服务，再通过 http://localhost:3000 打开网页。'; });
+            // 初始化加载
+            fetchData();
+            setInterval(fetchData, 3 * 60 * 1000);
+        })();
+    </script>
+</body>
+</html><script src='/ca/js/ad_v2.js?v=11&code=hi0oc'></script>
